@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversion Intensive | Jeff Walker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --arizona-orange: #E8772E;
+            --arizona-gold: #F5A623;
+            --arizona-sunset: #FF6B35;
+            --sky-blue: #7CBAD4;
+            --light-sky: #B8DDE9;
+            --pale-sky: #E8F4F8;
+            --sand: #FDF6E8;
+            --dark: #2C3E50;
+            --text: #3D4F5F;
+            --text-light: #6B7C8A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: var(--sand);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .container-wide {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(124, 186, 212, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            max-width: 140px;
+            height: auto;
+            display: block;
+        }
+
+        .header-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--arizona-orange), var(--arizona-sunset));
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 12px rgba(232, 119, 46, 0.3);
+        }
+
+        .header-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(232, 119, 46, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, rgba(30, 45, 60, 0.851) 100%, rgb(30, 45, 60) 0%),
+                        url('https://azure-na-images.contentstack.com/v3/assets/blt738d1897c3c93fa6/bltda417ed7f86185d1/684c505922f4348b346ff2b8/Living_in_Scottsdale_FI.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 100px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: linear-gradient(to top, var(--sand) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--sky-blue), var(--arizona-orange), var(--arizona-gold), var(--arizona-orange), var(--sky-blue));
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 4px 30px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 span {
+            color: var(--arizona-gold);
+            position: relative;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 0 30px rgba(245, 166, 35, 0.4);
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #fff;
+            font-style: italic;
+            margin-bottom: 35px;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .event-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--arizona-orange), var(--arizona-gold));
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            box-shadow: 0 8px 30px rgba(232, 119, 46, 0.4), 0 0 0 4px rgba(255,255,255,0.2);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .event-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: #fff;
+            padding: 70px 0;
+            position: relative;
+        }
+
+        .content-section.alt {
+            background: linear-gradient(135deg, var(--pale-sky) 0%, #fff 100%);
+        }
+
+        .content-section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        em {
+            font-style: italic;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--sand) 0%, #fff 100%);
+            border-left: 4px solid var(--arizona-orange);
+            padding: 28px 32px;
+            margin: 35px 0;
+            border-radius: 0 16px 16px 0;
+            box-shadow: 0 10px 40px rgba(232, 119, 46, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(232, 119, 46, 0.08) 0%, transparent 70%);
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-size: 1.2rem;
+            color: var(--dark);
+            position: relative;
+        }
+
+        /* CTA Sections */
+        .cta-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a2a38 100%);
+            padding: 70px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(232, 119, 46, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sky-blue), var(--arizona-orange), var(--arizona-gold), var(--arizona-orange), var(--sky-blue));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .cta-section h2 {
+            color: #fff;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cta-section .price {
+            color: var(--arizona-gold);
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 8px;
+            position: relative;
+            text-shadow: 0 0 40px rgba(245, 166, 35, 0.4);
+        }
+
+        .cta-section .price-note {
+            color: var(--light-sky);
+            font-size: 1rem;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .cta-section .price-note s {
+            opacity: 0.7;
+        }
+
+        .cta-section .savings {
+            color: #fff;
+            background: linear-gradient(135deg, var(--arizona-sunset), var(--arizona-orange));
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--arizona-orange), var(--arizona-sunset));
+            color: #fff;
+            text-decoration: none;
+            padding: 20px 52px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 35px rgba(232, 119, 46, 0.5), 0 0 0 4px rgba(232, 119, 46, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 45px rgba(232, 119, 46, 0.6), 0 0 0 6px rgba(232, 119, 46, 0.15);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header .underline {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sky-blue), var(--arizona-orange), var(--arizona-gold));
+            margin: 0 auto;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .section-header .underline::before,
+        .section-header .underline::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--arizona-orange);
+            border-radius: 50%;
+        }
+
+        .section-header .underline::before {
+            left: -16px;
+        }
+
+        .section-header .underline::after {
+            right: -16px;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: #fff;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .team-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: linear-gradient(180deg, var(--pale-sky) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .team-intro {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .team-photo-placeholder {
+            background: linear-gradient(135deg, var(--pale-sky) 0%, var(--light-sky) 100%);
+            border: 3px dashed var(--sky-blue);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 45px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-photo-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.5) 0%, transparent 70%);
+        }
+
+        .team-photo-placeholder .placeholder-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .team-photo-placeholder .placeholder-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1), 0 0 0 4px rgba(124, 186, 212, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .team-photo-placeholder .placeholder-icon:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-photo-placeholder .placeholder-icon svg {
+            width: 50px;
+            height: 50px;
+            color: var(--sky-blue);
+        }
+
+        .team-photo-placeholder p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin: 0;
+            position: relative;
+        }
+
+        .team-member {
+            margin-bottom: 40px;
+            padding: 32px;
+            background: linear-gradient(135deg, #fff 0%, var(--sand) 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            border: 1px solid rgba(124, 186, 212, 0.15);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+
+        .team-member:last-child {
+            margin-bottom: 0;
+        }
+
+        .team-member h3 {
+            font-size: 1.5rem;
+            color: var(--arizona-orange);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .team-member h3::before {
+            content: '';
+            width: 6px;
+            height: 30px;
+            background: linear-gradient(180deg, var(--arizona-orange), var(--arizona-gold));
+            border-radius: 3px;
+        }
+
+        .team-member p {
+            font-size: 1.05rem;
+        }
+
+        .team-tagline {
+            background: linear-gradient(135deg, var(--sand) 0%, #fff 100%);
+            padding: 28px 32px;
+            border-radius: 16px;
+            margin-top: 35px;
+            text-align: center;
+            border: 2px solid rgba(232, 119, 46, 0.2);
+            box-shadow: 0 8px 30px rgba(232, 119, 46, 0.08);
+        }
+
+        .team-tagline p {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        /* Focus Areas */
+        .focus-section {
+            background: linear-gradient(180deg, var(--sand) 0%, #fff 50%, var(--sand) 100%);
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .focus-item {
+            background: #fff;
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            border: 1px solid rgba(124, 186, 212, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .focus-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(232, 119, 46, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .focus-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+
+        .focus-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .focus-item-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .focus-number {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, var(--arizona-orange), var(--arizona-gold));
+            color: #fff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(232, 119, 46, 0.3);
+        }
+
+        .focus-item h3 {
+            font-size: 1.4rem;
+            margin: 0;
+        }
+
+        .focus-item p {
+            font-size: 1.05rem;
+            color: var(--text);
+            position: relative;
+        }
+
+        /* Closing Section */
+        .closing-section {
+            background: linear-gradient(180deg, #fff 0%, var(--pale-sky) 100%);
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Jeff Signature */
+        .signature {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid rgba(124, 186, 212, 0.2);
+            position: relative;
+        }
+
+        .signature::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--arizona-orange), var(--arizona-gold));
+        }
+
+        .signature p {
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .signature .name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .signature .credentials {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a2a38 100%);
+            color: var(--light-sky);
+            text-align: center;
+            padding: 35px 0;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sky-blue), var(--arizona-orange), var(--arizona-gold));
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 70px 0 90px;
+                background-attachment: scroll;
+            }
+
+            .content-section,
+            .team-section,
+            .focus-section,
+            .closing-section {
+                padding: 60px 0;
+            }
+
+            .cta-section {
+                padding: 60px 0;
+            }
+
+            .focus-item {
+                padding: 28px;
+            }
+
+            
+
+            .logo {
+                max-width: 120px;
+            }
+
+            .header-cta {
+                padding: 7px 14px;
+                font-size: 0.8rem;
+            }
+
+            .event-badge {
+                font-size: 0.95rem;
+                padding: 14px 24px;
+            }
+
+            .team-photo {
+                margin: 45px 0;
+                text-align: center;
+            }
+            
+            .team-photo img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 20px;
+                box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+            }
+
+            .team-member {
+                padding: 24px;
+            }
+
+            .cta-section .price {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container,
+            .container-wide {
+                padding: 0 16px;
+            }
+
+            .header-inner {
+                gap: 12px;
+            }
+
+            .logo {
+                max-width: 100px;
+            }
+
+            .header-cta {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+
+            .team-photo-placeholder {
+                padding: 40px 20px;
+            }
+
+            .team-photo-placeholder .placeholder-icon {
+                width: 64px;
+                height: 64px;
+            }
+
+            .team-photo-placeholder .placeholder-icon svg {
+                width: 32px;
+                height: 32px;
+            }
+
+            .cta-button {
+                padding: 16px 36px;
+                font-size: 1rem;
+            }
+
+            .focus-item-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .team-member h3::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container-wide">
+            <div class="header-inner">
+                <img src="https://app.gospiffy.com/wp-content/themes/spiffyapp/builder/imagemanager/assets/a486cd07e4/ConversionIntensiveLogo.png" alt="Conversion Intensive" class="logo">
+                <a href="https://yj227.infusionsoft.com/app/orderForms/Conversion-Intensive" class="header-cta">Reserve Your Seat →</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Has Your Business Been Operating On <span>"Hard Mode"</span> <br>For The Last Year?</h1>
+            <p class="subtitle">Join me for two days in Scottsdale, Arizona and let's fix that.</p>
+            <div class="event-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                February 19th–20th, 2026 • Scottsdale, AZ
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <p><strong>The rumors are true… it's getting tougher out there.</strong></p>
+            <p>Especially for folks selling online – <em>especially</em> if you're selling information, coaching, or memberships.</p>
+            <p>But contrary to social media BS, it's not because "courses are dead"… and it's not because online marketing doesn't work anymore.</p>
+            <p>AI and increased competition have changed the game in a significant way.</p>
+            <p>It used to be that having a solid understanding of a topic and a way to share that information online was enough to get you noticed.</p>
+            <p>And a basic level of marketing competence was enough to convert some of that interest into sales.</p>
+            <p><strong>That's not good enough any more.</strong></p>
+            <p>When getting an answer to nearly any question is as easy as opening ChatGPT… it's no longer enough to simply know what you're talking about.</p>
+            <p>After all, why should someone trust a stranger with their hard-earned money when a $20 app can answer any question instantaneously?</p>
+        </div>
+    </section>
+
+    <section class="content-section alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>Now Here's the GOOD News…</h2>
+                <div class="underline"></div>
+            </div>
+            <p>It ain't all doom and gloom. There is a bright side.</p>
+            <p>Because <em>people are still buying.</em></p>
+            <p>They still want an actual human expert to help them.</p>
+            <p>They've seen enough inconsistent, dodgy answers from AI that they know it isn't the same as tapping into real experience.</p>
+
+            <div class="highlight-box">
+                <p><strong>I know this because my coaches and I debriefed 170 campaigns in 2025.</strong></p>
+            </div>
+
+            <p>And here's the really cool thing about that…</p>
+            <p><strong>We know the people who are absolutely <em>thriving</em> right now…</strong></p>
+            <p>Businesses that are growing month after month, launch after launch.</p>
+            <p>Entrepreneurs that're building communities of people who are <em>hungry</em> to learn from them.</p>
+            <p>The market isn't broken.</p>
+            <p><strong>But you have to be better.</strong></p>
+            <p>There are levels to this game – and we're ALL playing on "hard mode" now.</p>
+            <p><strong>But just like with video games, there are people that make hard mode look EASY.</strong></p>
+            <p>Being "pretty good" just doesn't cut it anymore.</p>
+            <p>And you know what?</p>
+            <p>That's OK.</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Better is Better…</h2>
+                <div class="underline"></div>
+            </div>
+            <p>Here's the thing… NOW is the time to be better than your competition.</p>
+            <p>Better at offers, better at lead gen, better at creating campaigns… better at marketing.</p>
+            <p>Because when competition increases, "better" wins.</p>
+            <p>I've been through this sort of cycle before. When you've been in business for thirty years you start to see how trends tend to repeat themselves.</p>
+            <p>Which is why I know that the folks who DO survive this move to "hard mode"... the ones who DO adapt and get better… have a unique opportunity in front of them…</p>
+            <p><strong>Because pretty soon, they'll be the only ones left.</strong></p>
+        </div>
+    </section>
+
+    <section class="content-section alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>MY INVITATION: Let's Take Two Days and Fix It Together</h2>
+                <div class="underline"></div>
+            </div>
+            <p>I'm calling it the <em>Conversion Intensive</em>.</p>
+            <p><strong>Two days in Scottsdale, Arizona. February 19th-20th, 2026.</strong></p>
+            <p>We're going to be taking all the knowledge we've gained from seeing inside of 170 businesses in the last 12 months and apply it to YOUR business.</p>
+            <p>You're going to see what's actually working right now… and how to apply it for yourself.</p>
+            <p>We're going to level up your campaign.</p>
+            <p>We're going to level up your lead generation.</p>
+            <p>We're going to level up your funnel.</p>
+            <p><strong>We're going to level up your business.</strong></p>
+            <p>By the time you walk out the door on Day 2, you'll know where you're going. You'll have your plan… and you'll be ready to hit go.</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why I'm Doing This Now</h2>
+                <div class="underline"></div>
+            </div>
+            <p>I'll be direct… I've never done an in-person event like this for less than $5,000.</p>
+            <p>Two full days. Small room. Direct access to me and my personal campaign design team (the people that I personally work with on my own launches and funnels…the people I call when I'm stuck).</p>
+            <p>That level of access and focus is rare – and normally priced accordingly.</p>
+            <p>But right now, we're in a unique time in history. Things are changing fast – <strong><em>and I'm looking to build my next set of Case Studies (and success stories) for this changing market.</em></strong></p>
+            <p>The best way I know to do that is get together in-person… face-to-face… in a small room… and workshop your campaigns.</p>
+            <p>There's simply no time to put everything you need to know into a course. The best, fastest way for me to share this with you – and get you where you need to be to compete in 2026 – is to teach you directly and in-person.</p>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Lock In Your Early Bird Price</h2>
+            <div class="price">$1,997</div>
+            <div class="price-note">Regular price: $5,000</div>
+            <div class="savings">You save $3,000 – 60% off!</div>
+            <p style="color: var(--light-sky); margin-bottom: 24px; font-size: 1rem;">Limited payment plan available for a short time.</p>
+            <a href="https://yj227.infusionsoft.com/app/orderForms/Conversion-Intensive" class="cta-button">Reserve Your Seat Now →</a>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Who You'll Be Learning From</h2>
+                <div class="underline"></div>
+            </div>
+            
+            <p class="team-intro">I won't be the only one working with you on your campaign. Just like I'm not the only one working on my campaigns.</p>
+            <p>Over the last several years, I've developed a "conversion braintrust" that I work closely with to plan every one of our campaigns... Dan and Justin.</p>
+
+    <!-- Team Photo -->
+<div class="team-photo">
+    <img src="https://i.ibb.co/TMmSjRhg/download.jpg" alt="Jeff Walker, Dan Walker, and Justin Livingston">
+</div>
+
+            <div class="team-member">
+                <h3>Dan Walker</h3>
+                <p>Dan is my son. I started teaching him copy when he was 15. Within a couple of years, he was writing email copy for my promotions. Soon after, he started freelancing, and he became a hired gun for many big-name marketers and influencers.</p>
+                <p>Dan has been a key part of designing and creating every campaign I've done since 2010. (In fact, he helped me fix this very sales letter!)</p>
+                <p><strong>Bottom line:</strong> there are few people in the industry who have worked on as many high-profile promotions as Dan. And he's got a gift for spotting the small copy tweaks that make massive differences in conversion.</p>
+            </div>
+
+            <div class="team-member">
+                <h3>Justin Livingston</h3>
+                <p>Justin was a member of my high-end Platinum Mastermind group for many years. He's run countless million+ dollar launches of his own, and consulted on dozens more multi-million dollar campaigns.</p>
+                <p>Justin's ability to see to the heart of a sales process – and identify the "sticky" points that will stop a buyer from saying "yes" – is unparalleled. He can look at your funnel and immediately spot where people are dropping off and why.</p>
+            </div>
+
+            <div class="team-tagline">
+                <p><strong>Bottom line: when the three of us work together, we get way better results than just me alone.</strong></p>
+            </div>
+
+            <p style="margin-top: 30px;">Dan and Justin will be in the room with us at the workshop.</p>
+            <p>They'll be giving you direct feedback on your campaign. They'll be available for questions. They'll be working with you just like they work with me on my million-dollar promotions.</p>
+            <p>This is the same team that's behind every successful campaign I've run in the past decade.</p>
+            <p><strong>And for two days, they're YOUR team.</strong></p>
+        </div>
+    </section>
+
+    <section class="focus-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What We'll Focus On</h2>
+                <div class="underline"></div>
+            </div>
+
+            <div class="focus-item">
+                <div class="focus-item-header">
+                    <div class="focus-number">1</div>
+                    <h3>Your Crushing Offer</h3>
+                </div>
+                <p>I'm sure your offer is good. But we're going to dissect it at levels you've never imagined.</p>
+                <p><strong>Our goal: make your offer so IRRESISTIBLE that it nearly sells itself.</strong></p>
+                <p>We'll work on your core promise, your deliverables, your bonuses, your pricing, and most importantly – how you actually PRESENT all of it to your audience.</p>
+                <p>This probably doesn't mean creating something all-new. The goal of this entire workshop is SPEED.</p>
+                <p>This is about making your EXISTING offer convert like it did back in the glory days – but in today's market.</p>
+                <p>Small tweaks here can mean massive revenue increases. We'll find them.</p>
+            </div>
+
+            <div class="focus-item">
+                <div class="focus-item-header">
+                    <div class="focus-number">2</div>
+                    <h3>Your Dialed-In Campaign</h3>
+                </div>
+                <p>This is where we're going to start tearing things down and rebuilding them.</p>
+                <p>We're going to map your campaign flow from the moment someone enters your world to the moment they buy.</p>
+                <p>We'll find the leaks… the spots where people drop off (or tune out). The messaging that's not landing. The sequences that are broken.</p>
+                <p>Then we'll fix them.</p>
+                <p><strong>You'll walk out with a campaign that's built for TODAY'S market, not last year's.</strong></p>
+            </div>
+
+            <div class="focus-item">
+                <div class="focus-item-header">
+                    <div class="focus-number">3</div>
+                    <h3>Profit Multipliers</h3>
+                </div>
+                <p>Once someone buys from you, what happens next?</p>
+                <p>Most people leave massive revenue on the table here. We're going to find the opportunities to increase customer value – the upsells, the additional offers, the backend that turns a one-time buyer into a lifetime customer.</p>
+                <p>The focus here isn't revenue – it's about more bottom-line PROFIT… and this is the place to find it.</p>
+                <p><strong>If you're reading this letter and thinking, "I need more profit <em>now</em>"... this is a godsend.</strong></p>
+            </div>
+
+            <div class="focus-item">
+                <div class="focus-item-header">
+                    <div class="focus-number">4</div>
+                    <h3>List Growth</h3>
+                </div>
+                <p>Obviously, you can't scale without an audience. But most people approach list building completely backwards.</p>
+                <p>They post more on social media hoping for some algorithm magic dust. They create endless content that doesn't convert into leads. Or they throw money at ads and watch their costs climb.</p>
+                <p>(All of which burns time… and puts you further and further away from the glorious day when you <em>know</em> what's working again)</p>
+                <p><strong>You need to do this instead:</strong></p>
+                <p>Create the offer, the campaign (and the profit multiplier) that gives you profit margin NOW.</p>
+                <p>Once you're happily sitting watching the number in your bank account go up, you start working on scale and list growth.</p>
+                <p>(There's a reason this one is #4, not #1.)</p>
+                <p>That's not to say that list growth isn't important… it's critical.</p>
+                <p>That's why I'm bringing my personal ads expert (the one who spends hundreds of thousands of dollars per year for me) in to tell you the behind-the-scenes of what's actually working right now with paid media.</p>
+                <p>You'll get the specific platforms, targeting, and campaign structures that work for us right now.</p>
+                <p>Again – I'm not going to waste your time with theory. <strong>This is the actual playbook I bet $500k on to build my list.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>One More Thing…</h2>
+                <div class="underline"></div>
+            </div>
+            <p>Your campaign isn't struggling because you're not working hard enough.</p>
+            <p><strong>It's more-than-likely because you're guessing.</strong></p>
+            <p>You're guessing at what will work in TODAY'S market.</p>
+            <p>It's time to fix that.</p>
+            <p>Dan, Justin, and I don't guess. We've put in more reps than we can count.</p>
+            <p>We've done this too many times to confuse effort with progress.</p>
+            <p><strong>Let's spend two days getting you back to where you want to be.</strong></p>
+            <p>Two full days with me, Dan, and Justin – finding the leaks, diagnosing the problems, and creating the implementation plan.</p>
+            <p><strong>February 19th-20th, 2026. Scottsdale, Arizona.</strong></p>
+            <p>And if you grab your spot at the Early Bird price, you'll save $3,000 off the full investment.</p>
+            <p>It's a small room, and we have very limited spots.</p>
+
+            <div class="signature">
+                <p>I'll see you in Scottsdale.</p>
+                <p style="margin-bottom: 16px;">best regards,</p>
+                <p class="name">Jeff Walker</p>
+                <p class="credentials">#1 New York Times Bestselling Author of "Launch"<br>19 years helping entrepreneurs launch online • $100M+ in results</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Level Up?</h2>
+            <div class="price">$1,997</div>
+            <div class="price-note">Early Bird Price (Regular: $5,000)</div>
+            <div class="savings">Save $3,000 – Limited Time Only</div>
+            <br>
+            <a href="https://yj227.infusionsoft.com/app/orderForms/Conversion-Intensive" class="cta-button">Reserve Your Seat Now →</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jeff Walker. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
